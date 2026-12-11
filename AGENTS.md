@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The UI reaches the backend only through the `TunnelService` interface in `src/services/types.ts`; screens never import the mock directly. Why: the mock is to be swapped for a Windows named-pipe client without touching screens.
+- The service implementation is created in one place, `AppStoreProvider` in `src/state/app-store.tsx`, which also holds all shared state (connection, profiles, settings, logs, window). Why: a single swap point and one source of truth.
+- UUIDs, REALITY keys and full vless:// links are never rendered or logged unmasked; use `maskSecret` / `redactSensitive` from `src/services/vless.ts`. Why: product requirement.
+- No remote calls, accounts, cloud sync or analytics; state is in memory only. Why: prototype scope and privacy stance set by the owner.
+- Theme is dark only, defined entirely by tokens in `src/styles.css` (`:root`); components use tokens, never literal colors. Why: the owner plans to replace the theme.
+- Seed data uses the fixed `SEED_NOW` and UTC formatting; clock-relative text renders after mount. Why: avoids SSR hydration mismatches.
