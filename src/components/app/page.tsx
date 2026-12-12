@@ -25,7 +25,7 @@ export function Page({ title, description, actions, children }: {
 }
 
 export function Panel({ className, children }: { className?: string; children: ReactNode }) {
-  return <section className={cn("rounded-lg border bg-card/80 backdrop-blur-md", className)}>{children}</section>;
+  return <section className={cn("rounded-xl border glass", className)}>{children}</section>;
 }
 
 export function InfoTip({ label, children }: { label: string; children: ReactNode }) {
@@ -40,7 +40,7 @@ export function InfoTip({ label, children }: { label: string; children: ReactNod
           <Info className="size-3.5" />
         </button>
       </TooltipTrigger>
-      <TooltipContent className="max-w-64 border bg-popover text-popover-foreground">{children}</TooltipContent>
+      <TooltipContent className="max-w-64 border glass-overlay text-popover-foreground">{children}</TooltipContent>
     </Tooltip>
   );
 }
@@ -60,7 +60,7 @@ export function EmptyState({ icon, title, description, action }: {
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed px-6 py-10 text-center">
+    <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-glass-border px-6 py-10 text-center">
       <div className="text-muted-foreground [&_svg]:size-6">{icon}</div>
       <p className="font-medium">{title}</p>
       <p className="max-w-sm text-sm text-muted-foreground">{description}</p>

@@ -35,7 +35,7 @@ const windowButton =
 function TitleBar() {
   const actions = useAppActions();
   return (
-    <div className="flex h-9 shrink-0 items-center justify-between border-b bg-titlebar pl-3 select-none">
+    <div className="flex h-9 shrink-0 items-center justify-between border-b glass pl-3 select-none">
       <div className="flex items-center gap-2 text-xs text-muted-foreground">
         <Logo className="size-4" />
         <span className="font-medium text-foreground">EzioTunnel</span>
@@ -45,7 +45,7 @@ function TitleBar() {
               Prototype
             </span>
           </TooltipTrigger>
-          <TooltipContent side="bottom" className="max-w-64 border bg-popover text-popover-foreground">
+          <TooltipContent side="bottom" className="max-w-64 border glass-overlay text-popover-foreground">
             Connections here are simulated. This browser is not connected to a VPN and no traffic is routed.
           </TooltipContent>
         </Tooltip>
@@ -97,7 +97,7 @@ function TrayChip() {
         <button
           type="button"
           aria-label="Tray menu"
-          className="flex w-full items-center justify-center gap-2 rounded-md border bg-background px-2 py-1.5 text-xs text-muted-foreground hover:text-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring lg:justify-start"
+          className="flex w-full items-center justify-center gap-2 rounded-md border glass-control px-2 py-1.5 text-xs text-muted-foreground hover:text-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring lg:justify-start"
         >
           <StatusDot status={connection.status} />
           <span className="hidden truncate lg:inline">Tray · {STATUS_META[connection.status].label}</span>
@@ -121,7 +121,7 @@ function TrayChip() {
 
 function Sidebar() {
   return (
-    <nav aria-label="Main" className="flex w-14 shrink-0 flex-col border-r bg-sidebar/85 p-2 backdrop-blur-md lg:w-52">
+    <nav aria-label="Main" className="flex w-14 shrink-0 flex-col border-r glass p-2 lg:w-52">
       <ul className="flex flex-1 flex-col gap-0.5">
         {NAV.map((item) => (
           <li key={item.to}>
@@ -131,14 +131,14 @@ function Sidebar() {
                   to={item.to}
                   activeOptions={{ exact: true }}
                   aria-label={item.label}
-                  className="flex h-9 items-center justify-center gap-2.5 rounded-md px-2.5 text-sm text-sidebar-foreground transition-colors hover:bg-sidebar-accent focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-sidebar-ring lg:justify-start"
-                  activeProps={{ className: "bg-sidebar-accent text-sidebar-accent-foreground font-medium [&_svg]:text-primary" }}
+                  className="flex h-9 items-center justify-center gap-2.5 rounded-md px-2.5 text-sm text-sidebar-foreground transition-colors hover:bg-sidebar-accent/60 focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-sidebar-ring lg:justify-start"
+                  activeProps={{ className: "border glass-control text-sidebar-accent-foreground font-medium [&_svg]:text-primary" }}
                 >
                   <item.icon className="size-4 shrink-0" />
                   <span className="hidden truncate lg:inline">{item.label}</span>
                 </Link>
               </TooltipTrigger>
-              <TooltipContent side="right" className="border bg-popover text-popover-foreground lg:hidden">
+              <TooltipContent side="right" className="border glass-overlay text-popover-foreground lg:hidden">
                 {item.label}
               </TooltipContent>
             </Tooltip>
@@ -178,7 +178,7 @@ function Backdrop() {
           className="absolute inset-0 size-full object-cover"
         />
       ) : null}
-      <div className="absolute inset-0 bg-background/70" />
+      <div className="absolute inset-0 bg-background/60" />
     </div>
   );
 }
@@ -213,7 +213,7 @@ function TrayView() {
         </p>
       </div>
       <div className="flex justify-end p-4">
-        <div className="w-64 rounded-lg border bg-popover p-1 shadow-lg" role="menu" aria-label="System tray menu">
+        <div className="w-64 rounded-xl border glass-overlay p-1" role="menu" aria-label="System tray menu">
           <div className="flex items-center gap-2 px-2 py-1.5 text-xs text-muted-foreground">
             <StatusDot status={connection.status} />
             <span className="truncate">
@@ -246,10 +246,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { window: windowState } = useAppState();
   if (windowState !== "open") return <TrayView />;
   return (
-    <div className="flex h-screen min-h-0 flex-col bg-background">
+    <div className="relative isolate flex h-screen min-h-0 flex-col bg-background">
+      <Backdrop />
       <TitleBar />
-      <div className="relative isolate flex min-h-0 flex-1">
-        <Backdrop />
+      <div className="flex min-h-0 flex-1">
         <Sidebar />
         <main className="min-w-0 flex-1 overflow-y-auto">{children}</main>
       </div>
