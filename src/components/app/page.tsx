@@ -25,7 +25,7 @@ export function Page({ title, description, actions, children }: {
 }
 
 export function Panel({ className, children }: { className?: string; children: ReactNode }) {
-  return <section className={cn("rounded-lg border bg-card", className)}>{children}</section>;
+  return <section className={cn("rounded-lg border bg-card/80 backdrop-blur-md", className)}>{children}</section>;
 }
 
 export function InfoTip({ label, children }: { label: string; children: ReactNode }) {

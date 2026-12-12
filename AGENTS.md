@@ -37,3 +37,4 @@ use the editor.
 - No remote calls, accounts, cloud sync or analytics; state is in memory only. Why: prototype scope and privacy stance set by the owner.
 - Theme is dark only, defined entirely by tokens in `src/styles.css` (`:root`); components use tokens, never literal colors. Why: the owner plans to replace the theme.
 - Seed data uses the fixed `SEED_NOW` and UTC formatting; clock-relative text renders after mount. Why: avoids SSR hydration mismatches.
+- The window backdrop (owner's video + poster, CDN assets in `src/assets`) is rendered only by `Backdrop` in `src/components/app/app-shell.tsx`, under a `bg-background` scrim; surfaces above it use translucent tokens (`bg-card/80`). Why: one place to swap or remove the background, and text stays readable.

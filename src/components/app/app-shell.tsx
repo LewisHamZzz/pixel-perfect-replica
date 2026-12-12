@@ -1,8 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { Activity, FileText, Info, LayoutDashboard, Minus, Server, Settings, Square, X } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 
+import backdropPoster from "@/assets/liquid_chrome_poster.jpg.asset.json";
+import backdropVideo from "@/assets/liquid_chrome_loop.mp4.asset.json";
 import { Logo } from "@/components/app/logo";
 import { STATUS_META, StatusDot } from "@/components/app/status";
 import { useTrayItems } from "@/components/app/tray";
@@ -119,7 +121,7 @@ function TrayChip() {
 
 function Sidebar() {
   return (
-    <nav aria-label="Main" className="flex w-14 shrink-0 flex-col border-r bg-sidebar p-2 lg:w-52">
+    <nav aria-label="Main" className="flex w-14 shrink-0 flex-col border-r bg-sidebar/85 p-2 backdrop-blur-md lg:w-52">
       <ul className="flex flex-1 flex-col gap-0.5">
         {NAV.map((item) => (
           <li key={item.to}>
@@ -145,6 +147,39 @@ function Sidebar() {
       </ul>
       <TrayChip />
     </nav>
+  );
+}
+
+/** Decorative animated backdrop behind the window content; a still frame when the user prefers reduced motion. */
+function Backdrop() {
+  const [animate, setAnimate] = useState(false);
+  useEffect(() => {
+    setAnimate(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      <img
+        src={backdropPoster.url}
+        alt=""
+        width={1600}
+        height={900}
+        fetchPriority="high"
+        className="absolute inset-0 size-full object-cover"
+      />
+      {animate ? (
+        <video
+          data-testid="backdrop-video"
+          src={backdropVideo.url}
+          poster={backdropPoster.url}
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute inset-0 size-full object-cover"
+        />
+      ) : null}
+      <div className="absolute inset-0 bg-background/70" />
+    </div>
   );
 }
 
@@ -213,7 +248,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex h-screen min-h-0 flex-col bg-background">
       <TitleBar />
-      <div className="flex min-h-0 flex-1">
+      <div className="relative isolate flex min-h-0 flex-1">
+        <Backdrop />
         <Sidebar />
         <main className="min-w-0 flex-1 overflow-y-auto">{children}</main>
       </div>

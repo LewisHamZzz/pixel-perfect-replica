@@ -330,7 +330,7 @@ function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="privacy" className="space-y-3">
-          <div className="flex items-start gap-3 rounded-lg border bg-card px-4 py-3 text-sm">
+          <div className="flex items-start gap-3 rounded-lg border bg-card/80 px-4 backdrop-blur-md py-3 text-sm">
             <HardDrive className="mt-0.5 size-4 shrink-0 text-primary" />
             <p className="text-muted-foreground">
               <span className="text-foreground">Profiles are stored locally.</span> They will be encrypted by the native Windows service once it exists. This prototype uses mock persistence only: everything is held in memory and nothing is sent to a server.
